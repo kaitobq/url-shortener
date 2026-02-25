@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "url-shortener",
+  "compatibility_date": "2026-02-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./worker/index.ts",
+  "kv_namespaces": [
+    {
+      "binding": "URL_KV",
+      "id": "url-shortener-kv"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "url-shortener-db",
+      "database_id": "url-shortener-db"
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "CLICK_ANALYTICS",
+      "name": "click-analytics",
+      "class_name": "ClickAnalyticsWorkflow"
+    }
+  ]
+}
